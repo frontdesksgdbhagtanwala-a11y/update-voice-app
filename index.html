@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urdu Voice Recorder (Police/Court)</title>
+    <meta name="description" content="Urdu Voice to Text App for Police and Court reporting with adaptive learning.">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#1a1a1a">
+
+    <!-- Preconnect to Google Fonts for fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>اردو وائس ریکارڈر</h1>
+            <p class="subtitle">برائے پولیس و عدالت</p>
+        </header>
+
+        <main>
+            <div class="status-indicator" id="statusIndicator">تیار ہے</div>
+
+            <div class="editor-container">
+                <textarea id="transcriptionArea" placeholder="یہاں بول کر لکھیں..."></textarea>
+            </div>
+
+            <div class="controls">
+                <button id="recordBtn" class="btn-primary">
+                    <span class="icon">🎙️</span> ریکارڈنگ شروع کریں
+                </button>
+                <button id="copyBtn" class="btn-secondary">
+                    <span class="icon">📋</span> کاپی کریں
+                </button>
+                <button id="saveBtn" class="btn-secondary">
+                    <span class="icon">💾</span> محفوظ کریں
+                </button>
+            </div>
+
+            <div class="learning-section">
+                <h3>سیکھنے کا ڈیٹا (Learning Data)</h3>
+                <div id="learningLog" class="log-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('SW registered', reg))
+                .catch(err => console.error('SW failed', err));
+        }
+    </script>
+</body>
+
+</html>

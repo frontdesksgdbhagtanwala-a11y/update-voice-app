@@ -1,0 +1,151 @@
+:root {
+    --bg-color: #121212;
+    --surface-color: #1e1e1e;
+    --primary-color: #bb86fc;
+    --secondary-color: #03dac6;
+    --text-color: #e0e0e0;
+    --error-color: #cf6679;
+    --font-urdu: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+}
+
+/* Font Face for Jameel Noori if local */
+@font-face {
+    font-family: 'Jameel Noori Nastaleeq';
+    src: local('Jameel Noori Nastaleeq'), local('Jameel Noori Nastaleeq Kasheeda');
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-urdu);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    line-height: 1.4;
+}
+
+.subtitle {
+    margin: 0;
+    color: #aaa;
+    font-size: 1.2rem;
+}
+
+.status-indicator {
+    text-align: center;
+    padding: 8px;
+    background-color: var(--surface-color);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: var(--secondary-color);
+}
+
+.editor-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+textarea {
+    width: 100%;
+    min-height: 300px;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    font-family: var(--font-urdu);
+    font-size: 1.5rem;
+    line-height: 2.2;
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+    direction: rtl;
+}
+
+textarea:focus {
+    border-color: var(--primary-color);
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 50px;
+    font-family: var(--font-urdu);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #000;
+    font-weight: bold;
+}
+
+.btn-primary.recording {
+    background-color: var(--error-color);
+    color: #fff;
+    animation: pulse 1.5s infinite;
+}
+
+.btn-secondary {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid #333;
+}
+
+.learning-section {
+    margin-top: 30px;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+}
+
+.log-list {
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(207, 102, 121, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(207, 102, 121, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(207, 102, 121, 0); }
+}
